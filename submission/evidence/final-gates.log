@@ -1,0 +1,79 @@
+project=moongit
+commit=dfa7a44bef1ad29250d4c3f0a517704143838697
+date_utc=2026-11-30T00:00:31Z
+moon=moon 0.1.20261023 (3778465 2026-10-23)
+
+Feature flags enabled: rr_moon_mod,rr_moon_pkg
+git=git version 2.55.0.windows.3
+node=v24.22.1
+python=Python 3.12.9
+
+== check ==
+Finished. moon: no work to do
+
+== test ==
+Total tests: 27, passed: 27, failed: 0.
+
+== native ==
+Finished. moon: no work to do
+Artifacts:
+  MoonBitNine/moongit/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\release\build\cmd\main\main.exe
+
+== wasm ==
+Finished. moon: no work to do
+Artifacts:
+  MoonBitNine/moongit/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (93189 bytes)
+
+== cli help ==
+moongit cat-file|log|show|index|pack
+
+== node ==
+✔ H25 pack inflation reads from an offset without copying the remaining pack (1.4191ms)
+✔ H25 cumulative suffix-copy budget stays linear for 20,000 tiny objects (0.2979ms)
+✔ M17 upload dropzone is a native keyboard-activatable button (0.2571ms)
+✔ M17 SVG graph nodes expose button semantics and Enter/Space activation (0.1928ms)
+✔ M18 pack idx v2 parsing is implemented and reused by Repository (0.1829ms)
+✔ M18 packed repository caches packs and reports unsupported cross-pack REF_DELTA (0.1387ms)
+✔ M18 git gc cross-check covers cat-file, log, and show (0.1598ms)
+moongit wasm smoke: 1 passed; real loose blob parsed
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_node_check.mjs (214.9594ms)
+web server: 6 passed; loopback bind, MIME types, HEAD, traversal protection
+✔ test\web_server_check.mjs (488.4364ms)
+web ui contract: 16 passed; Chinese UI, local files, MoonBit v2 dispatch, responsive CSS, no JS Git parser
+✔ test\web_ui_check.mjs (136.1808ms)
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_v2_node_check.mjs (202.4866ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 605.0842
+
+== external ==
+{
+  "sha1_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "sha1_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "packed_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_show": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5",
+    "aaa96ced2d9a1c8e72c56b253a0e2fe78393feb7",
+    "",
+    "initial fixture"
+  ],
+  "index_entries": 1,
+  "sha256_head": "0b34823dff3003ab5bad659c7281707aff1ac1d4cf5963b6754f174a824c98f9",
+  "pack_objects": 2,
+  "passed": true
+}
+
+overall=passed

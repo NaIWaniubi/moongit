@@ -1,0 +1,34 @@
+# MoonGit 申报书底稿
+
+## 项目名称
+
+MoonGit — 纯 MoonBit Git 客户端库与对象浏览器
+
+## 痛点
+
+MoonBit 生态缺少可嵌入的 Git 对象读写能力。现有工具多依赖外部进程或大型运行时，难以在浏览器、WASM 和 native 工具间复用同一套验证逻辑。
+
+## 方案
+
+实现 SHA-1/SHA-256 对象 ID、zlib/DEFLATE、loose object、packfile 与 delta、index v2/v3、引用解析、commit 与 rev-walk，并提供 native CLI 与 WASM 对象浏览器。
+
+## 生态增量
+
+- 核心格式逻辑纯 MoonBit，可编 WASM。
+- 真实 Git 仓库对拍，不依赖自证测试。
+- pack delta 与校验和验证提供可审计正确性。
+- CLI 支持 raw 导出与 JSON 检查。
+
+## 验证
+
+- 27/27 MoonBit 测试，Node 38/38。
+- Git CLI 对拍：SHA-1 blob/log/index、SHA-256 仓库、pack 解析全部通过。
+- native/WASM 构建、Node smoke、clean clone 通过。
+
+## 演示
+
+`log`/`show`/`index`/`cat-file` 读取真实 fixture；WASM 页面选择 loose object 并显示计算结果。
+
+## 边界
+
+v1 不做网络协议、working-tree status、文本 diff 或跨 pack 的 REF_DELTA；README 明确列出。

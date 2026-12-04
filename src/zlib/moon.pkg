@@ -1,0 +1,8 @@
+import {
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/debug",
+}
+
+import {
+  "moonbitlang/core/encoding/utf8",
+} for "test"

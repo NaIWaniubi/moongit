@@ -1,0 +1,51 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moongit/src/index"
+
+import {
+  "MoonBitNine/moongit/src/objects",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn encode_index(Array[IndexEntry], @objects.HashAlgorithm) -> Bytes
+
+pub fn parse_index(Bytes, @objects.HashAlgorithm) -> Array[IndexEntry] raise IndexError
+
+pub fn parse_pack_index(Bytes, @objects.HashAlgorithm) -> Array[PackIndexEntry] raise IndexError
+
+// Errors
+pub(all) suberror IndexError {
+  BadHeader
+  Truncated
+  InvalidPath
+  ChecksumMismatch
+} derive(Eq, @debug.Debug)
+pub fn IndexError::equal(Self, Self) -> Bool
+pub fn IndexError::not_equal(Self, Self) -> Bool
+pub fn IndexError::output(Self, &Logger) -> Unit
+pub fn IndexError::to_repr(Self) -> @debug.Repr
+pub fn IndexError::to_string(Self) -> String
+pub impl Show for IndexError
+
+// Types and methods
+pub(all) struct IndexEntry {
+  path : String
+  id : @objects.ObjectId
+  mode : Int32
+  stage : Int32
+} derive(Eq, @debug.Debug)
+pub fn IndexEntry::equal(Self, Self) -> Bool
+pub fn IndexEntry::not_equal(Self, Self) -> Bool
+pub fn IndexEntry::to_repr(Self) -> @debug.Repr
+
+pub(all) struct PackIndexEntry {
+  id : @objects.ObjectId
+  offset : Int32
+} derive(Eq, @debug.Debug)
+pub fn PackIndexEntry::equal(Self, Self) -> Bool
+pub fn PackIndexEntry::not_equal(Self, Self) -> Bool
+pub fn PackIndexEntry::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

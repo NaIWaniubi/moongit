@@ -1,0 +1,2 @@
+moongit wasm smoke: 1 passed; real loose blob parsed
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified

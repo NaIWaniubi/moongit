@@ -1,0 +1,67 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moongit/src/pack"
+
+import {
+  "MoonBitNine/moongit/src/objects",
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn apply_delta(Bytes, Bytes) -> Bytes raise PackError
+
+pub fn parse_pack(Bytes, @objects.HashAlgorithm, (@objects.ObjectId) -> @objects.GitObject raise PackError) -> Array[@objects.GitObject] raise PackError
+
+pub fn parse_pack_detailed(Bytes, @objects.HashAlgorithm, (@objects.ObjectId) -> @objects.GitObject raise PackError) -> PackParseResult raise PackError
+
+// Errors
+pub(all) suberror PackError {
+  BadHeader
+  Truncated
+  InvalidObjectType(Int32)
+  MissingBase
+  InvalidDelta
+  ChecksumMismatch
+  ResourceLimit
+} derive(Eq, @debug.Debug)
+pub fn PackError::equal(Self, Self) -> Bool
+pub fn PackError::not_equal(Self, Self) -> Bool
+pub fn PackError::output(Self, &Logger) -> Unit
+pub fn PackError::to_repr(Self) -> @debug.Repr
+pub fn PackError::to_string(Self) -> String
+pub impl Show for PackError
+
+// Types and methods
+pub(all) enum DeltaOperation {
+  Copy(Int32, Int32)
+  Insert(Bytes)
+} derive(Eq, @debug.Debug)
+pub fn DeltaOperation::equal(Self, Self) -> Bool
+pub fn DeltaOperation::not_equal(Self, Self) -> Bool
+pub fn DeltaOperation::to_repr(Self) -> @debug.Repr
+
+pub(all) struct PackEntryInfo {
+  offset : Int32
+  type_value : Int32
+  declared_size : Int32
+  kind : @objects.ObjectKind
+  base_offset : Int32?
+  base_id : @objects.ObjectId?
+  delta_size : Int32?
+  result_size : Int32?
+  operations : Array[DeltaOperation]
+  object : @objects.GitObject
+} derive(@debug.Debug)
+pub fn PackEntryInfo::to_repr(Self) -> @debug.Repr
+
+pub(all) struct PackParseResult {
+  version : Int32
+  count : Int32
+  objects : Array[@objects.GitObject]
+  entries : Array[PackEntryInfo]
+  checksum_valid : Bool
+} derive(@debug.Debug)
+pub fn PackParseResult::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

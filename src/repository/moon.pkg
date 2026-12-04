@@ -1,0 +1,9 @@
+import {
+  "MoonBitNine/moongit/src/objects" @objects,
+  "MoonBitNine/moongit/src/index" @index,
+  "MoonBitNine/moongit/src/pack" @pack,
+  "moonbitlang/x/fs",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/debug",
+}

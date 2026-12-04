@@ -1,0 +1,24 @@
+{
+  "core_status": "moongit-web-v2 就绪",
+  "repo": {
+    "objects": "3",
+    "edges": "2",
+    "root": "root: 77ea0092…331cdbd5"
+  },
+  "pack": {
+    "objects": "5",
+    "edges": "4",
+    "deltas": "1",
+    "checksum": "checksum: 有效 · sha1",
+    "delta_sizes": "14 B → 9.4 KiB",
+    "delta_operations": "3"
+  },
+  "mobile_overflow_px": 0,
+  "console_errors": [],
+  "page_errors": [],
+  "screenshots": [
+    "submission/evidence/object-explorer-repo.png",
+    "submission/evidence/object-explorer-pack.png",
+    "submission/evidence/object-explorer-mobile.png"
+  ]
+}

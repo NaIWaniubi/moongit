@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-30",
+  "browser": "managed Chrome via CDP",
+  "desktop": {
+    "title": "MoonGit · 仓库对象探索器",
+    "core_status": "moongit-web-v2 就绪",
+    "repo_fixture": {
+      "objects": 3,
+      "edges": 2,
+      "sha1_match": true,
+      "sha256_alternate_digest": true
+    },
+    "pack_fixture": {
+      "objects": 5,
+      "edges": 4,
+      "delta_objects": 1,
+      "pack_entries": 5,
+      "delta_operations": 3,
+      "delta_size_bytes": 14,
+      "result_size_bytes": 9666,
+      "checksum_valid": true,
+      "console_errors": 0
+    }
+  },
+  "mobile": {
+    "viewport_width": 390,
+    "body_width": 390,
+    "document_width": 390,
+    "workspace_columns": "362px",
+    "horizontal_overflow": false
+  }
+}

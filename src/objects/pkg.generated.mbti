@@ -1,0 +1,68 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moongit/src/objects"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn encode_loose(GitObject, HashAlgorithm) -> Bytes
+
+pub fn hash_object(ObjectKind, Bytes, HashAlgorithm) -> ObjectId
+
+pub fn parse_loose(Bytes, HashAlgorithm) -> GitObject raise ObjectError
+
+// Errors
+pub(all) suberror ObjectError {
+  BadHeader
+  SizeMismatch
+  InvalidHex
+  InvalidIdLength
+  HashMismatch
+} derive(Eq, @debug.Debug)
+pub fn ObjectError::equal(Self, Self) -> Bool
+pub fn ObjectError::not_equal(Self, Self) -> Bool
+pub fn ObjectError::output(Self, &Logger) -> Unit
+pub fn ObjectError::to_repr(Self) -> @debug.Repr
+pub fn ObjectError::to_string(Self) -> String
+pub impl Show for ObjectError
+
+// Types and methods
+pub(all) struct GitObject {
+  kind : ObjectKind
+  data : Bytes
+  id : ObjectId
+} derive(Eq, @debug.Debug)
+pub fn GitObject::equal(Self, Self) -> Bool
+pub fn GitObject::not_equal(Self, Self) -> Bool
+pub fn GitObject::to_repr(Self) -> @debug.Repr
+
+pub(all) enum HashAlgorithm {
+  Sha1
+  Sha256
+}
+
+pub(all) struct ObjectId {
+  bytes : Bytes
+} derive(Eq, @debug.Debug)
+pub fn ObjectId::equal(Self, Self) -> Bool
+pub fn ObjectId::from_hex(String, HashAlgorithm) -> Self raise ObjectError
+pub fn ObjectId::not_equal(Self, Self) -> Bool
+pub fn ObjectId::to_hex(Self) -> String
+pub fn ObjectId::to_repr(Self) -> @debug.Repr
+
+pub(all) enum ObjectKind {
+  Blob
+  Tree
+  Commit
+  Tag
+} derive(Eq, @debug.Debug)
+pub fn ObjectKind::equal(Self, Self) -> Bool
+pub fn ObjectKind::from_name(String) -> Self raise ObjectError
+pub fn ObjectKind::name(Self) -> String
+pub fn ObjectKind::not_equal(Self, Self) -> Bool
+pub fn ObjectKind::to_repr(Self) -> @debug.Repr
+
+// Type aliases
+
+// Traits

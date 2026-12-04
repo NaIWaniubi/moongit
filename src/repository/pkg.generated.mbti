@@ -1,0 +1,56 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "MoonBitNine/moongit/src/repository"
+
+import {
+  "MoonBitNine/moongit/src/objects",
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+pub(all) suberror RepoError {
+  NotARepository
+  InvalidRef
+  ObjectNotFound
+  InvalidCommit
+  InvalidPack
+  UnsupportedCrossPackDelta
+} derive(Eq, @debug.Debug)
+pub fn RepoError::equal(Self, Self) -> Bool
+pub fn RepoError::not_equal(Self, Self) -> Bool
+pub fn RepoError::output(Self, &Logger) -> Unit
+pub fn RepoError::to_repr(Self) -> @debug.Repr
+pub fn RepoError::to_string(Self) -> String
+pub impl Show for RepoError
+
+// Types and methods
+pub(all) struct Commit {
+  id : @objects.ObjectId
+  tree : @objects.ObjectId
+  parents : Array[@objects.ObjectId]
+  author : String
+  committer : String
+  message : String
+} derive(Eq, @debug.Debug)
+pub fn Commit::equal(Self, Self) -> Bool
+pub fn Commit::not_equal(Self, Self) -> Bool
+pub fn Commit::to_repr(Self) -> @debug.Repr
+
+pub(all) struct Repository {
+  root : String
+  git_dir : String
+  algo : @objects.HashAlgorithm
+  mut pack_locations : Map[String, String]?
+  mut pack_cache : Map[String, Map[String, @objects.GitObject]]
+}
+pub fn Repository::head(Self) -> String raise RepoError
+pub fn Repository::open(String) -> Self raise RepoError
+pub fn Repository::read(Self, @objects.ObjectId) -> @objects.GitObject raise RepoError
+pub fn Repository::read_commit(Self, @objects.ObjectId) -> Commit raise RepoError
+pub fn Repository::resolve(Self, String) -> @objects.ObjectId raise RepoError
+pub fn Repository::rev_walk(Self, @objects.ObjectId, Int32) -> Array[Commit] raise RepoError
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,58 @@
+commit=00d52e7da7efe365f7915c5dbdbd572dd19e4be9
+Finished. moon: ran 1 task, now up to date
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\debug\test\src\repository\repository.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\debug\test\src\repository\repository.blackbox_test.exp
+Total tests: 27, passed: 27, failed: 0.
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 8 tasks, now up to date
+Artifacts:
+  MoonBitNine/moongit/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\native\release\build\cmd\main\main.exe
+Finished. moon: ran 5 tasks, now up to date
+Artifacts:
+  MoonBitNine/moongit/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\moongit\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (93189 bytes)
+✔ H25 pack inflation reads from an offset without copying the remaining pack (2.2847ms)
+✔ H25 cumulative suffix-copy budget stays linear for 20,000 tiny objects (0.496ms)
+✔ M17 upload dropzone is a native keyboard-activatable button (0.4235ms)
+✔ M17 SVG graph nodes expose button semantics and Enter/Space activation (0.3985ms)
+✔ M18 pack idx v2 parsing is implemented and reused by Repository (0.3633ms)
+✔ M18 packed repository caches packs and reports unsupported cross-pack REF_DELTA (0.2575ms)
+✔ M18 git gc cross-check covers cat-file, log, and show (0.3167ms)
+moongit wasm smoke: 1 passed; real loose blob parsed
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_node_check.mjs (256.1814ms)
+web server: 6 passed; loopback bind, MIME types, HEAD, traversal protection
+✔ test\web_server_check.mjs (588.1061ms)
+web ui contract: 16 passed; Chinese UI, local files, MoonBit v2 dispatch, responsive CSS, no JS Git parser
+✔ test\web_ui_check.mjs (166.2882ms)
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_v2_node_check.mjs (232.7319ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 699.1092
+packed show fields differ from git show
+{
+  "sha1_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "sha1_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "packed_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_show": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5",
+    "aaa96ced2d9a1c8e72c56b253a0e2fe78393feb7",
+    "",
+    "initial fixture"
+  ],
+  "index_entries": 1,
+  "sha256_head": "9fbc999a32d7295bd69dc8e708b97d03e116526692412538160b94b69c420adc",
+  "pack_objects": 2,
+  "passed": true
+}

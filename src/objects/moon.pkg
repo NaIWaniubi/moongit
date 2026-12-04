@@ -1,0 +1,7 @@
+import {
+  "MoonBitNine/moongit/src/zlib" @zlib,
+  "moonbitlang/x/crypto" @crypto,
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+  "moonbitlang/core/debug",
+}

@@ -1,0 +1,11 @@
+import {
+  "MoonBitNine/moongit/src/objects" @objects,
+  "MoonBitNine/moongit/src/pack" @pack,
+  "moonbitlang/core/env",
+  "moonbitlang/core/hashmap",
+  "moonbitlang/core/json",
+  "moonbitlang/core/string",
+  "moonbitlang/core/encoding/utf8",
+}
+
+pkgtype(kind: "executable")

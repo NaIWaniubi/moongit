@@ -1,0 +1,147 @@
+project=moongit
+commit=dfa7a44bef1ad29250d4c3f0a517704143838697
+date_utc=2026-11-30T00:00:40Z
+method=git clone --no-hardlinks; no _build or .mooncakes copied
+
+== update ==
+Registry index updated successfully
+Symbols updated successfully
+
+== check ==
+Using cached moonbitlang/x@0.5.6
+Finished. moon: ran 25 tasks, now up to date
+
+== test ==
+fs_native.c
+backtrace.c
+c_buffer.c
+dir.c
+env.c
+epoll.c
+event_bus.c
+fd_util.c
+fs.c
+io_unix.c
+io_windows.c
+iocp.c
+kqueue.c
+openssl.c
+process.c
+runtime.c
+schannel.c
+signal.c
+socket.c
+stdio.c
+sync_io.c
+thread_pool.c
+utf.c
+watch_inotify.c
+watch_kqueue.c
+watch_windows.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\objects\objects.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\objects\objects.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\zlib\zlib.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\zlib\zlib.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\zlib\zlib.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\zlib\zlib.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\objects\objects.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\objects\objects.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\pack\pack.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\pack\pack.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\index\index.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\index\index.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\index\index.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\index\index.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\pack\pack.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\pack\pack.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\repository\repository.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\repository\repository.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\web\web.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\web\web.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\web\web.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\web\web.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\repository\repository.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\src\repository\repository.blackbox_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\cmd\main\main.internal_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\cmd\main\main.internal_test.exp
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\cmd\main\main.blackbox_test.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\debug\test\cmd\main\main.blackbox_test.exp
+Total tests: 27, passed: 27, failed: 0.
+
+== native ==
+io_unix.c
+c_buffer.c
+epoll.c
+kqueue.c
+openssl.c
+runtime.c
+dir.c
+iocp.c
+env.c
+fs.c
+event_bus.c
+fs_native.c
+io_windows.c
+fd_util.c
+watch_inotify.c
+watch_kqueue.c
+utf.c
+signal.c
+process.c
+backtrace.c
+stdio.c
+socket.c
+schannel.c
+sync_io.c
+thread_pool.c
+watch_windows.c
+main.c
+  正在创建库 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\release\build\cmd\main\main.lib 和对象 E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\release\build\cmd\main\main.exp
+Finished. moon: ran 40 tasks, now up to date
+Artifacts:
+  MoonBitNine/moongit/cmd/main  native  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\native\release\build\cmd\main\main.exe
+
+== wasm ==
+Finished. moon: ran 6 tasks, now up to date
+Artifacts:
+  MoonBitNine/moongit/src/web  wasm  E:\myzcode\.zcode\workspace\draft-08a6eb77-4836-419f-8ccc-0091e02883d5\moonbit-nine\_build\final-clean-20261130-075727\moongit\_build\wasm\release\build\src\web\web.wasm
+staged web/main.wasm (93189 bytes)
+
+== cli help ==
+moongit cat-file|log|show|index|pack
+
+== node ==
+✔ H25 pack inflation reads from an offset without copying the remaining pack (1.4104ms)
+✔ H25 cumulative suffix-copy budget stays linear for 20,000 tiny objects (0.3278ms)
+✔ M17 upload dropzone is a native keyboard-activatable button (0.217ms)
+✔ M17 SVG graph nodes expose button semantics and Enter/Space activation (0.1853ms)
+✔ M18 pack idx v2 parsing is implemented and reused by Repository (0.2349ms)
+✔ M18 packed repository caches packs and reports unsupported cross-pack REF_DELTA (0.2078ms)
+✔ M18 git gc cross-check covers cat-file, log, and show (0.2397ms)
+moongit wasm smoke: 1 passed; real loose blob parsed
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_node_check.mjs (254.2988ms)
+web server: 6 passed; loopback bind, MIME types, HEAD, traversal protection
+✔ test\web_server_check.mjs (566.703ms)
+web ui contract: 16 passed; Chinese UI, local files, MoonBit v2 dispatch, responsive CSS, no JS Git parser
+✔ test\web_ui_check.mjs (170.0382ms)
+moongit wasm v2 smoke: 8 passed; graph 3 nodes/2 edges; OFS pack 5 objects/3 delta ops; REF_DELTA 2 objects; SHA-1/SHA-256 verified
+✔ test\web_v2_node_check.mjs (234.7352ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 704.054
+
+== external ==
+{
+  "sha1_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "sha1_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_blob": "ce013625030ba8dba906f756967f9e9ca394464a",
+  "packed_log_ids": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5"
+  ],
+  "packed_show": [
+    "77ea0092dd1ec03aa2d0818ea74073fa331cdbd5",
+    "aaa96ced2d9a1c8e72c56b253a0e2fe78393feb7",
+    "",
+    "initial fixture"
+  ],
+  "index_entries": 1,
+  "sha256_head": "7b7485c5cde223ba4c6d9c027635890650f953821c3c2a7986bf20026bdf928c",
+  "pack_objects": 2,
+  "passed": true
+}
+
+overall=passed
