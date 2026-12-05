@@ -105,3 +105,17 @@ pack 对象头中的 delta `declared_size` 是 delta 指令数据长度，不是
 - 最终复核补修：`resolve("master")` / `resolve("refs/heads/master")` 在 loose ref 被 git gc 删除后同样回退 packed-refs；MoonBit 27/27。
 - 主线程串行复验：check 通过；MoonBit 27/27；native/WASM 93,189 字节；Node 38/38；Git CLI loose/packed/SHA-256 对拍全部通过。
 - 原始日志：`evidence/review-fix-gates.log`、`evidence/git-crosscheck.json`。
+
+## 2026-12-05 optimization
+
+- Hardened delta varint overflow handling and pack reader bounds.
+- Rejected unsafe index paths and ref paths that can escape the repository.
+- Added regressions for overflowing delta varints, unsafe index paths, and ref traversal.
+- `moon check --deny-warn`: passed; `moon test -j 1`: 30/30 passed.
+- Native/WASM/Node smoke: passed; staged `web/main.wasm` 93,229 bytes.
+- Git CLI loose/packed/SHA-256 cross-check: passed.
+
+## 2026-12-05 critic remediation
+
+- Added a pack-wide delta operation budget so retained `entries` cannot bypass memory limits.
+- Exposed `apply_delta_with_limit` and added a regression; MoonBit tests are now 31/31.

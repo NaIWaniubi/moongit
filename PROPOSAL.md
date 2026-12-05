@@ -21,7 +21,7 @@ MoonBit 生态缺少可嵌入的 Git 对象读写能力。现有工具多依赖�
 
 ## 验证
 
-- 27/27 MoonBit 测试，Node 38/38。
+- 31/31 MoonBit 测试，Node 38/38。
 - Git CLI 对拍：SHA-1 blob/log/index、SHA-256 仓库、pack 解析全部通过。
 - native/WASM 构建、Node smoke、clean clone 通过。
 

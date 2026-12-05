@@ -79,7 +79,7 @@ fn Reader::u32(self : Reader) -> UInt32 raise PackError {
 }
 
 fn Reader::bytes(self : Reader, length : Int) -> Bytes raise PackError {
-  if length < 0 || self.pos + length > self.data.length() { raise PackError::Truncated }
+  if length < 0 || length > self.data.length() - self.pos { raise PackError::Truncated }
   let value = self.data.get_view(start=self.pos, end=self.pos + length).unwrap().to_owned()
   self.pos += length
   value
@@ -90,6 +90,7 @@ fn Reader::delta_varint(self : Reader) -> Int raise PackError {
   let mut shift = 0
   while true {
     let byte = self.u8().to_int()
+    if shift == 28 && (byte & 0xF0) != 0 { raise PackError::InvalidDelta }
     value = value | ((byte & 0x7F) << shift)
     if byte < 0x80 { return value }
     shift += 7
@@ -108,7 +109,8 @@ fn kind_of_type(value : Int) -> @objects.ObjectKind raise PackError {
   }
 }
 
-fn explain_delta(base : Bytes, delta : Bytes) -> (Bytes, Array[DeltaOperation], Int) raise PackError {
+fn explain_delta(base : Bytes, delta : Bytes, operation_limit : Int) -> (Bytes, Array[DeltaOperation], Int) raise PackError {
+  if operation_limit < 0 { raise PackError::ResourceLimit }
   let reader = Reader::new(delta)
   let base_size = reader.delta_varint()
   let result_size = reader.delta_varint()
@@ -133,13 +135,13 @@ fn explain_delta(base : Bytes, delta : Bytes) -> (Bytes, Array[DeltaOperation], 
         raise PackError::InvalidDelta
       }
       if size > result_size - output.length() { raise PackError::InvalidDelta }
-      if operations.length() >= max_delta_operations { raise PackError::ResourceLimit }
+      if operations.length() >= operation_limit { raise PackError::ResourceLimit }
       operations.push(DeltaOperation::Copy(offset, size))
       for i in 0..<size { output.push(base[offset + i]) }
     } else if instruction != 0 {
       if instruction > result_size - output.length() { raise PackError::InvalidDelta }
       let chunk = reader.bytes(instruction)
-      if operations.length() >= max_delta_operations { raise PackError::ResourceLimit }
+      if operations.length() >= operation_limit { raise PackError::ResourceLimit }
       operations.push(DeltaOperation::Insert(chunk))
       for byte in chunk.iter() { output.push(byte) }
     } else {
@@ -153,7 +155,11 @@ fn explain_delta(base : Bytes, delta : Bytes) -> (Bytes, Array[DeltaOperation], 
 }
 
 pub fn apply_delta(base : Bytes, delta : Bytes) -> Bytes raise PackError {
-  explain_delta(base, delta).0
+  apply_delta_with_limit(base, delta, max_delta_operations)
+}
+
+pub fn apply_delta_with_limit(base : Bytes, delta : Bytes, operation_limit : Int) -> Bytes raise PackError {
+  explain_delta(base, delta, operation_limit).0
 }
 
 fn raw_hash(data : Bytes, algo : @objects.HashAlgorithm) -> Bytes {
@@ -185,6 +191,7 @@ pub fn parse_pack_detailed(
   let result : Array[@objects.GitObject] = []
   let entries : Array[PackEntryInfo] = []
   let mut total_output = 0
+  let mut total_delta_operations = 0
   for _ in 0..<count {
     let object_start = reader.pos
     let mut first = reader.u8().to_int()
@@ -234,7 +241,9 @@ pub fn parse_pack_detailed(
     let object : @objects.GitObject = match base {
       Some(base_object) => {
         if payload.length() != size { raise PackError::InvalidDelta }
-        let (resolved, delta_operations, resolved_size) = explain_delta(base_object.data, payload)
+        let remaining_operations = max_delta_operations - total_delta_operations
+        let (resolved, delta_operations, resolved_size) = explain_delta(base_object.data, payload, remaining_operations)
+        total_delta_operations += delta_operations.length()
         operations = delta_operations
         delta_size = Some(payload.length())
         result_size = Some(resolved_size)

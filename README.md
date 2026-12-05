@@ -99,7 +99,7 @@ python3 -I scripts/crosscheck.py
 
 真实证据与未解决风险见 [submission/EVIDENCE.md](submission/EVIDENCE.md)。
 
-当前最终结果：MoonBit 27/27、Node 38/38、native/WASM 93,189 字节、Git CLI packed/loose/SHA-256 外部对拍全部通过。
+当前最终结果：MoonBit 31/31、Node 38/38、native/WASM 93,229 字节、Git CLI packed/loose/SHA-256 外部对拍全部通过。
 
 ## 边界
 

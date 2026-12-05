@@ -9,6 +9,8 @@ import {
 // Values
 pub fn apply_delta(Bytes, Bytes) -> Bytes raise PackError
 
+pub fn apply_delta_with_limit(Bytes, Bytes, Int32) -> Bytes raise PackError
+
 pub fn parse_pack(Bytes, @objects.HashAlgorithm, (@objects.ObjectId) -> @objects.GitObject raise PackError) -> Array[@objects.GitObject] raise PackError
 
 pub fn parse_pack_detailed(Bytes, @objects.HashAlgorithm, (@objects.ObjectId) -> @objects.GitObject raise PackError) -> PackParseResult raise PackError

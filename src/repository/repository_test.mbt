@@ -9,6 +9,17 @@ test "repository opens a real Git fixture and resolves HEAD" {
   assert_eq(commit.parents.length(), 0)
 }
 
+test "repository rejects ref paths that escape the git directory" {
+  let repo = @repository.Repository::open("testdata/repo-git")
+  let _ = repo.resolve("../outside-ref") catch { error =>
+    {
+      assert_true(error is @repository.RepoError::InvalidRef)
+      return ()
+    }
+  }
+  fail("ref path escape accepted")
+}
+
 test "rev walk returns the fixture commit" {
   let repo = @repository.Repository::open("testdata/repo-git")
   let id = repo.resolve("HEAD")

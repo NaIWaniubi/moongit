@@ -49,6 +49,18 @@ fn raw_hash(data : Bytes, algo : @objects.HashAlgorithm) -> Bytes {
   }
 }
 
+fn valid_index_path(path : String) -> Bool {
+  if path.length() == 0 || path.has_prefix("/") || path.has_prefix("\\") || path.contains("\\") {
+    return false
+  }
+  for part in path.split("/") {
+    if part.length() == 0 || part == "." || part == ".." || part == ".git" {
+      return false
+    }
+  }
+  true
+}
+
 pub fn parse_index(data : Bytes, algo : @objects.HashAlgorithm) -> Array[IndexEntry] raise IndexError {
   if data.length() < 12 || data.get_view(start=0, end=4).unwrap().to_array() != b"DIRC".to_array() {
     raise IndexError::BadHeader
@@ -57,6 +69,7 @@ pub fn parse_index(data : Bytes, algo : @objects.HashAlgorithm) -> Array[IndexEn
   if version != 2U && version != 3U { raise IndexError::BadHeader }
   let count = be32(data, 8).reinterpret_as_int()
   let hash_length = match algo { Sha1 => 20; Sha256 => 32 }
+  if count > data.length() / (62 + hash_length) { raise IndexError::Truncated }
   let mut pos = 12
   let entries : Array[IndexEntry] = []
   for _ in 0..<count {
@@ -84,6 +97,7 @@ pub fn parse_index(data : Bytes, algo : @objects.HashAlgorithm) -> Array[IndexEn
     while pos < data.length() && data[pos] != 0 { pos += 1 }
     if pos >= data.length() { raise IndexError::Truncated }
     let path = @utf8.decode(data.get_view(start=start, end=pos).unwrap()) catch { _ => raise IndexError::InvalidPath }
+    if !valid_index_path(path) { raise IndexError::InvalidPath }
     pos += 1
     let padding = (8 - ((pos - entry_start) % 8)) % 8
     pos += padding

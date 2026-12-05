@@ -35,6 +35,18 @@ pub impl Show for RepoError with fn output(self : RepoError, logger : &Logger) -
   }
 }
 
+fn safe_relative_ref(path : String) -> Bool {
+  if path.length() == 0 || path.has_prefix("/") || path.has_prefix("\\") || path.contains("\\") {
+    return false
+  }
+  for part in path.split("/") {
+    if part.length() == 0 || part == "." || part == ".." {
+      return false
+    }
+  }
+  true
+}
+
 fn join(root : String, path : String) -> String {
   if root.has_suffix("/") { root + path } else { root + "/" + path }
 }
@@ -74,6 +86,7 @@ fn read_ref_file(git_dir : String, path : String, depth : Int) -> String raise R
   let trimmed = text.trim().to_owned()
   if trimmed.has_prefix("ref:") {
     let target = trimmed[4:].trim().to_owned()
+    if !safe_relative_ref(target) { raise RepoError::InvalidRef }
     return read_ref_file(git_dir, join(git_dir, target), depth + 1)
   }
   if trimmed.length() == 0 { raise RepoError::InvalidRef }
@@ -162,6 +175,7 @@ pub fn Repository::resolve(self : Repository, rev : String) -> @objects.ObjectId
   if text.to_array().length() == (match self.algo { Sha1 => 40; Sha256 => 64 }) {
     return @objects.ObjectId::from_hex(text, self.algo) catch { _ => raise RepoError::InvalidRef }
   }
+  if !safe_relative_ref(text) { raise RepoError::InvalidRef }
   let candidates = [join(self.git_dir, text), join(join(self.git_dir, "refs/heads"), text)]
   for path in candidates {
     let value = read_ref_file(self.git_dir, path, 0) catch { _ => continue }

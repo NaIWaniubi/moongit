@@ -3,6 +3,21 @@ test "delta copy and insert instructions reconstruct the target" {
   assert_eq(result.to_array(), b"hello world".to_array())
 }
 
+test "delta varint rejects excess bits in the fifth byte" {
+  let _ = @pack.apply_delta(b"", b"\x80\x80\x80\x80\x10\x00") catch { _ => return () }
+  fail("overflowing delta varint accepted")
+}
+
+test "delta operation budgets can be capped by the caller" {
+  let _ = @pack.apply_delta_with_limit(b"hello", b"\x05\x0b\x90\x05\x06 world", 1) catch { error =>
+    {
+      assert_eq(error, @pack.PackError::ResourceLimit)
+      return ()
+    }
+  }
+  fail("delta operation limit ignored")
+}
+
 test "pack parser reads a real one-blob pack" {
   let data = b"\x50\x41\x43\x4b\x00\x00\x00\x02\x00\x00\x00\x01\x35\x78\xda\xcb\x48\xcd\xc9\xc9\x07\x00\x06\x2c\x02\x15\x2a\x2f\x9a\x43\xaf\x29\x8e\x3d\x56\xab\x9d\x88\x8d\xf7\xb8\xe3\xe4\x43\x72\xfa"
   let objects = @pack.parse_pack(data, @objects.Sha1, fn(_id) -> @objects.GitObject raise @pack.PackError {
