@@ -32,3 +32,7 @@ MoonBit 生态缺少可嵌入的 Git 对象读写能力。现有工具多依赖�
 ## 边界
 
 v1 不做网络协议、working-tree status、文本 diff 或跨 pack 的 REF_DELTA；README 明确列出。
+
+## 开源许可
+
+Apache-2.0，仓库根目录提供 `LICENSE`。
