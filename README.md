@@ -114,3 +114,5 @@ python3 -I scripts/crosscheck.py
 ## License
 
 Apache-2.0. Dependencies: `moonbitlang/x` 0.5.6 (Apache-2.0) for crypto/filesystem/process helpers.
+
+The bundled `testdata/repo-git` and `testdata/repo-git-packed` fixtures are original minimal repositories. They intentionally contain no Git upstream sample hooks or other third-party scripts. `node test/fixture_license_check.mjs` fails CI if a `hooks/*.sample` fixture or known Git sample-hook attribution is reintroduced.

@@ -33,12 +33,14 @@ jobs:
       - run: moon test -j 1
       - run: moon build --target native --release cmd/main
       - run: bash web/build.sh
+      - run: node test/fixture_license_check.mjs
       - run: node test/web_node_check.mjs
       - run: python3 -I scripts/crosscheck.py
       - uses: actions/upload-artifact@v4
         with:
           name: moongit-${{ runner.os }}
           path: |
+            LICENSE
             _build/native/release/build/cmd/main/main.exe
             web/main.wasm
             submission/evidence/git-crosscheck.json

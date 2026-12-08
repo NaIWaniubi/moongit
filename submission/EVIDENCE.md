@@ -119,3 +119,11 @@ pack 对象头中的 delta `declared_size` 是 delta 指令数据长度，不是
 
 - Added a pack-wide delta operation budget so retained `entries` cannot bypass memory limits.
 - Exposed `apply_delta_with_limit` and added a regression; MoonBit tests are now 31/31.
+
+## 2026-12-08 许可整改
+
+- 删除 `testdata/repo-git/hooks/` 与 `testdata/repo-git-packed/hooks/` 共 28 个 Git 上游 sample hooks；仓库实现、MoonBit 测试、Node smoke 与 Git CLI 对拍均不读取这些文件。
+- 新增 `test/fixture_license_check.mjs`：递归检查 `testdata` 与 `web/fixtures`，不存在 `hooks/*.sample`、Junio C Hamano 版权头或 Git `pre-rebase` 样例文本才通过。
+- CI 在 Node smoke 前运行许可门禁，并将根目录 `LICENSE` 纳入上传产物。
+- 测试仓库继续保持原创最小 fixture 定位，不分发 Git 模板脚本或 GPL 许可文本。
+- 本轮复验：`moon check --deny-warn` 通过；MoonBit 31/31；native/WASM 构建通过；fixture 许可门禁通过；Node smoke 与 UI 16/16 通过；Git CLI loose/packed/SHA-256 对拍通过。
