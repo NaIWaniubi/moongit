@@ -41,6 +41,10 @@ jobs:
           name: moongit-${{ runner.os }}
           path: |
             LICENSE
+            NOTICE
             _build/native/release/build/cmd/main/main.exe
             web/main.wasm
+            web/index.html
+            web/LICENSE
+            web/NOTICE
             submission/evidence/git-crosscheck.json

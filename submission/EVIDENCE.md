@@ -127,3 +127,12 @@ pack 对象头中的 delta `declared_size` 是 delta 指令数据长度，不是
 - CI 在 Node smoke 前运行许可门禁，并将根目录 `LICENSE` 纳入上传产物。
 - 测试仓库继续保持原创最小 fixture 定位，不分发 Git 模板脚本或 GPL 许可文本。
 - 本轮复验：`moon check --deny-warn` 通过；MoonBit 31/31；native/WASM 构建通过；fixture 许可门禁通过；Node smoke 与 UI 16/16 通过；Git CLI loose/packed/SHA-256 对拍通过。
+
+## 2026-12-15 NOTICE 署名保留整改（Apache-2.0 §4(d)）
+
+- 评审否决点：`web/main.wasm` 分发的 MoonBit core 对象代码随附上游 NOTICE（含 International Digital Economy Academy / IDEA 全局署名），而报名树仅含 Apache 通用正文 `LICENSE`，页面、二进制与 CI 产物均无该保留声明。
+- 新增根目录 `NOTICE`：声明 Moongit 自身 Apache-2.0 版权（Chen Yongrun / NaIWaniubi），并逐字保留上游 moonbitlang/core NOTICE 的 IDEA 全局署名；其余上游逐文件署名以引用方式指向上游 NOTICE，不额外推定未确认链接的第三方数学/随机数实现为本产物组成。
+- `web/index.html` 页脚新增许可与署名行，链接 `./LICENSE`、`./NOTICE` 并声明 "Includes software from moonbitlang/core (Apache-2.0), see NOTICE."。
+- `web/build.sh` 构建时将根目录 `LICENSE`/`NOTICE` 拷入 `web/` 分发目录；`web/LICENSE`、`web/NOTICE` 随页面一同分发。
+- CI `upload-artifact` 打包清单由仅列 `LICENSE` 扩展为 `LICENSE`、`NOTICE`、`web/LICENSE`、`web/NOTICE`（及 `web/index.html`）。
+- `README.md` 与 `PROPOSAL.md` 许可章节同步更新。

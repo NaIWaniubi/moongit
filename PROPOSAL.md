@@ -35,4 +35,4 @@ v1 不做网络协议、working-tree status、文本 diff 或跨 pack 的 REF_DE
 
 ## 开源许可
 
-MoonGit 本体采用 Apache-2.0，仓库根目录提供 `LICENSE`。两套测试仓库均为原创最小 fixture，只保留对象、引用、索引与 pack 数据；已移除全部 Git 上游 sample hooks，不分发第三方 GPL 脚本。CI 运行 `node test/fixture_license_check.mjs`，防止第三方脚本再次进入 fixture。
+MoonGit 本体采用 Apache-2.0，仓库根目录提供 `LICENSE` 与 `NOTICE`。`web/main.wasm` 链接并分发 MoonBit core 对象代码；依据 Apache-2.0 第 4(d) 项，根目录 `NOTICE` 保留上游 moonbitlang/core 发行包的署名（含 International Digital Economy Academy / IDEA 全局署名），`web/build.sh` 同时将 `LICENSE`/`NOTICE` 拷入 web 分发目录，页面页脚附许可与署名链接。两套测试仓库均为原创最小 fixture，只保留对象、引用、索引与 pack 数据；已移除全部 Git 上游 sample hooks，不分发第三方 GPL 脚本。CI 运行 `node test/fixture_license_check.mjs`，防止第三方脚本再次进入 fixture；CI 产物打包清单包含 `LICENSE` 与 `NOTICE`。

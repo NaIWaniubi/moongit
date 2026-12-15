@@ -111,8 +111,10 @@ python3 -I scripts/crosscheck.py
 - `web/main.wasm` 是构建产物；修改 MoonBit 源码后必须重新执行 `bash web/build.sh`，否则页面会提示需要重建。
 - Web Crypto 需要安全上下文；请通过 `localhost` 或 HTTPS 访问，而非直接双击 `file://`。
 
-## License
+## License & third-party notices
 
-Apache-2.0. Dependencies: `moonbitlang/x` 0.5.6 (Apache-2.0) for crypto/filesystem/process helpers.
+Moongit itself is licensed under Apache-2.0 (full text in [`LICENSE`](LICENSE)), copyright Chen Yongrun (NaIWaniubi). Declared dependency: `moonbitlang/x` 0.5.6 (Apache-2.0) for crypto/filesystem/process helpers.
+
+The distributed `web/main.wasm` embeds MoonBit `core` object code (the runtime library linked in by `moon build`). Upstream moonbitlang/core is distributed under Apache-2.0 together with a NOTICE file; per Apache-2.0 §4(d) the retained notices ship with this product in [`NOTICE`](NOTICE) — including the global "International Digital Economy Academy (IDEA)" attribution — and `web/build.sh` stages `web/LICENSE` + `web/NOTICE` so the browser bundle carries them as well. The web page footer links to LICENSE/NOTICE and states the core attribution.
 
 The bundled `testdata/repo-git` and `testdata/repo-git-packed` fixtures are original minimal repositories. They intentionally contain no Git upstream sample hooks or other third-party scripts. `node test/fixture_license_check.mjs` fails CI if a `hooks/*.sample` fixture or known Git sample-hook attribution is reintroduced.

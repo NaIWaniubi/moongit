@@ -1,0 +1,68 @@
+Moongit
+Copyright 2026 Chen Yongrun (NaIWaniubi)
+
+Moongit is licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License. You may
+obtain a copy of the License in this repository at ./LICENSE or at
+https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+=======================================================================
+Third-party notices retained under Apache-2.0 Section 4(d)
+=======================================================================
+
+1) MoonBit core (object code compiled into the distributed binaries)
+
+This product distributes `web/main.wasm` (and native executables built
+from the same sources), which embed object code compiled from the MoonBit
+core library ("core") of the MoonBit programming language, developed and
+distributed by the MoonBit Foundation. Upstream core is licensed under
+the Apache License 2.0 and is distributed together with a NOTICE file.
+In accordance with Section 4(d) of the Apache License 2.0, the following
+notice from the upstream moonbitlang/core release is retained verbatim
+here and applies to the core portions redistributed in this product:
+
+    This product includes software developed at
+    International Digital Economy Academy (https://www.idea.edu.cn/).
+
+This is the global "IDEA" (International Digital Economy Academy)
+attribution from the moonbitlang/core NOTICE file, retained in full for
+this distribution.
+
+The complete upstream NOTICE -- which additionally records per-file
+derivations within the core library (e.g. code derived from or adapted
+from the V8 project, fdlibm, the Go project, musl libc and the FreeBSD
+project, and a Zlib-licensed Shift-DFA implementation) -- is published
+with the upstream release at:
+
+    https://github.com/moonbitlang/core/blob/main/NOTICE
+
+Only the global attribution above is claimed as applicable to this
+product's distributed artifacts. This product does not additionally
+represent that the specific third-party math / random-number
+implementations referenced by the per-file entries of the upstream
+NOTICE are constituent parts of the compiled `web/main.wasm` shipped
+here; those entries apply to the upstream core sources from which the
+linked object code may derive, and are incorporated by reference to the
+upstream NOTICE above.
+
+2) moonbitlang/x
+
+This project depends on `moonbitlang/x` (Apache License 2.0,
+https://github.com/moonbitlang/x), a MoonBit community library providing
+crypto / filesystem / process helpers. Its license text is available in
+the upstream repository; no additional NOTICE is published with it
+upstream.
+
+=======================================================================
+Repository fixtures
+=======================================================================
+
+The bundled `testdata/` and `web/fixtures/` repositories are original
+minimal fixtures authored for this project; they contain no Git upstream
+sample hooks or other third-party scripts.
