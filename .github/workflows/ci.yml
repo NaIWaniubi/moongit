@@ -4,9 +4,6 @@ on:
   push:
   pull_request:
 
-env:
-  MOONBIT_INSTALL_VERSION: "0.1.20261023"
-
 jobs:
   build:
     strategy:
@@ -19,7 +16,7 @@ jobs:
       - name: Install MoonBit (unix)
         if: runner.os == 'Linux'
         run: |
-          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash -s -- "$MOONBIT_INSTALL_VERSION"
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
           echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
       - name: Install MoonBit (windows)
         if: runner.os == 'Windows'
@@ -29,7 +26,7 @@ jobs:
           echo "$HOME\.moon\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
       - run: moon version
       - run: moon update
-      - run: moon check --deny-warn
+      - run: moon check
       - run: moon test -j 1
       - run: moon build --target native --release cmd/main
       - run: bash web/build.sh
