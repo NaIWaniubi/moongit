@@ -85,6 +85,10 @@ export function createRuntime(module) {
       });
       const imports = {
         wasi_snapshot_preview1: wasi,
+        __moonbit_time_unstable: {
+          instant_now() { return { started: performance.now() }; },
+          instant_elapsed_as_secs_f64(handle) { return (performance.now() - handle.started) / 1000; },
+        },
         __moonbit_sys_unstable: { exit(code) { state.exitCode = code; throw { __moongit_exit: code }; } },
         __moonbit_fs_unstable: {
           begin_create_string() { return { chars: [] }; },
@@ -111,6 +115,7 @@ export function createRuntime(module) {
         get(t, p) { return p in t ? t[p] : () => 0; },
       });
       imports.__moonbit_sys_unstable = withFallback(imports.__moonbit_sys_unstable);
+      imports.__moonbit_time_unstable = withFallback(imports.__moonbit_time_unstable);
       imports.__moonbit_fs_unstable = withFallback(imports.__moonbit_fs_unstable);
       state.instance = new WebAssembly.Instance(module, imports);
       try { state.instance.exports._start(); } catch (error) {
