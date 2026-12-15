@@ -21,7 +21,8 @@ Third-party notices retained under Apache-2.0 Section 4(d)
 This product distributes `web/main.wasm` (and native executables built
 from the same sources), which embed object code compiled from the MoonBit
 core library ("core") of the MoonBit programming language, developed and
-distributed by the MoonBit Foundation. Upstream core is licensed under
+distributed by the MoonBit project (International Digital Economy
+Academy). Upstream core is licensed under
 the Apache License 2.0 and is distributed together with a NOTICE file.
 In accordance with Section 4(d) of the Apache License 2.0, the following
 notice from the upstream moonbitlang/core release is retained verbatim
@@ -55,9 +56,8 @@ upstream NOTICE above.
 
 This project depends on `moonbitlang/x` (Apache License 2.0,
 https://github.com/moonbitlang/x), a MoonBit community library providing
-crypto / filesystem / process helpers. Its license text is available in
-the upstream repository; no additional NOTICE is published with it
-upstream.
+crypto / filesystem / process helpers. Refer to the upstream repository
+for its license text and any notices it publishes.
 
 =======================================================================
 Repository fixtures
